@@ -1,204 +1,494 @@
 .piano-container {
   width: 100%;
-  padding: 24px;
+  padding: 22px;
+  box-sizing: border-box;
   background: #0b0f19;
   border: 1px solid #243049;
-  border-radius: 14px;
-  box-sizing: border-box;
+  border-radius: 20px;
   color: #f0f6fc;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 }
+
+/* Header */
 
 .piano-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 22px;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
 }
 
-.piano-header h2 {
-  font-size: 18px;
+.piano-title h2 {
   margin: 0;
-}
-
-.piano-header p {
-  color: #8b9bb4;
-  font-size: 13px;
-  margin: 5px 0 0;
-}
-
-.piano-status {
-  color: #10b981;
-  font-size: 12px;
-}
-
-.piano-scroll {
-  width: 100%;
-  overflow-x: auto;
-  padding-bottom: 10px;
-}
-
-.piano-keyboard {
-  --white-key-width: 48px;
-  --black-key-width: 30px;
-
-  position: relative;
-  display: flex;
-  width: max-content;
-  height: 190px;
-  user-select: none;
-}
-
-.piano-key {
-  cursor: pointer;
-  touch-action: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.white-key {
-  position: relative;
-  width: var(--white-key-width);
-  height: 190px;
-  flex-shrink: 0;
-  background: linear-gradient(180deg, #ffffff, #e2e4e9);
-  border: 1px solid #a5a8b0;
-  border-radius: 0 0 5px 5px;
-  z-index: 1;
-}
-
-.white-key:active,
-.white-key.is-active,
-.white-key.active {
-  background: linear-gradient(180deg, #e0f7ff 0%, #67e8f9 100%);
-  box-shadow: inset 0 2px 6px rgba(2, 132, 199, 0.35), 0 0 12px rgba(0, 210, 255, 0.35);
-}
-
-.black-key {
-  position: absolute;
-  top: 0;
-  width: var(--black-key-width);
-  height: 118px;
-  background: linear-gradient(180deg, #373a45, #11131a);
-  border: 1px solid #08090d;
-  border-radius: 0 0 5px 5px;
-  z-index: 2;
-  box-shadow: 0 4px 5px #0006;
-}
-
-.black-key:active,
-.black-key.is-active,
-.black-key.active {
-  background: linear-gradient(180deg, #0284c7 0%, #00d2ff 100%);
-  box-shadow: inset 0 1px 4px rgba(11, 15, 25, 0.6), 0 0 14px rgba(0, 210, 255, 0.55);
-}
-
-.piano-key {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 8px;
-}
-
-.black-key .key-label {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
   color: #f0f6fc;
-  font-size: 10px;
-  font-weight: 600;
 }
 
-.white-key .key-label {
-  color: #0b0f19;
-  font-size: 11px;
-  font-weight: 600;
+.piano-subtitle {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #8b9bb4;
 }
 
 .piano-controls {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .piano-toggle-keys {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border: 1px solid #243049;
-  border-radius: 999px;
-  background: #131a2a;
-  color: #8b9bb4;
-  font-family: inherit;
+  padding: 9px 13px;
+  border: 1px solid #1e567d;
+  border-radius: 10px;
+  background: rgba(0, 170, 255, 0.08);
+  color: #67c1f9;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .piano-toggle-keys:hover {
-  border-color: #0284c7;
+  background: rgba(0, 170, 255, 0.16);
+  border-color: #00aaff;
+  color: #ffffff;
+}
+
+.piano-status {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.piano-status.ready {
+  color: #10b981;
+}
+
+.piano-status.loading {
+  color: #e8b76c;
+}
+
+/* Input controls */
+
+.piano-input-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px;
+  margin-bottom: 20px;
+  background: #131a2a;
+  border: 1px solid #243049;
+  border-radius: 16px;
+}
+
+.piano-input-info,
+.piano-midi-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.piano-input-info > div,
+.piano-midi-info > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.piano-input-info strong,
+.piano-midi-info strong {
+  font-size: 12px;
+  font-weight: 600;
   color: #f0f6fc;
-  background: #1b2438;
 }
 
-.piano-toggle-keys[aria-pressed="true"] {
-  border-color: rgba(0, 210, 255, 0.55);
-  background: rgba(0, 210, 255, 0.12);
-  color: #67e8f9;
-  box-shadow: 0 0 14px rgba(0, 210, 255, 0.16);
+.piano-input-info span:not(.piano-input-icon),
+.piano-midi-info span:not(.piano-input-icon) {
+  font-size: 11px;
+  color: #8b9bb4;
+  overflow-wrap: anywhere;
 }
 
-.piano-toggle-keys:focus-visible {
-  outline: 2px solid #67e8f9;
-  outline-offset: 2px;
+.piano-input-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #16324f, #112036);
+  border: 1px solid #1e4b75;
+  color: #67c1f9;
+  font-size: 18px;
 }
+
+/* Octave controls */
+
+.piano-octave-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.piano-octave-controls button {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #243049;
+  border-radius: 8px;
+  background: #1a2336;
+  color: #67c1f9;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.piano-octave-controls button:hover:not(:disabled) {
+  background: #212d45;
+  border-color: #00aaff;
+  color: #ffffff;
+}
+
+.piano-octave-controls button:active:not(:disabled) {
+  background: linear-gradient(135deg, #0284c7, #00aaff);
+  border-color: #67c1f9;
+  color: #ffffff;
+}
+
+.piano-octave-controls button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.piano-midi-info {
+  flex: 1;
+}
+
+/* MIDI button */
+
+.midi-connect-button {
+  padding: 9px 13px;
+  border: 1px solid #0284c7;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0284c7, #00aaff);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 170, 255, 0.22);
+  transition: 0.2s;
+}
+
+.midi-connect-button:hover:not(:disabled) {
+  filter: brightness(1.1);
+  border-color: #67c1f9;
+  box-shadow: 0 0 14px rgba(0, 170, 255, 0.35);
+}
+
+.midi-connect-button:active:not(:disabled) {
+  background: #0284c7;
+  transform: translateY(1px);
+}
+
+.midi-connect-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Error */
+
+.piano-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  border-radius: 10px;
+  background: rgba(244, 63, 94, 0.08);
+  color: #f43f5e;
+  font-size: 12px;
+}
+
+.piano-error button {
+  padding: 7px 10px;
+  border: 1px solid rgba(244, 63, 94, 0.5);
+  border-radius: 8px;
+  background: rgba(244, 63, 94, 0.16);
+  color: #ffe1e6;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.piano-error button:hover {
+  background: rgba(244, 63, 94, 0.28);
+}
+
+/* Keyboard container */
+
+.piano-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #1e4b75 #070a12;
+}
+
+.piano-scroll::-webkit-scrollbar {
+  height: 7px;
+}
+
+.piano-scroll::-webkit-scrollbar-track {
+  background: #070a12;
+  border-radius: 10px;
+}
+
+.piano-scroll::-webkit-scrollbar-thumb {
+  background: #1e4b75;
+  border-radius: 10px;
+}
+
+.piano-scroll::-webkit-scrollbar-thumb:hover {
+  background: #00aaff;
+}
+
+.piano-keyboard {
+  --white-key-width: 46px;
+  --black-key-width: 29px;
+  --white-key-height: 190px;
+  --black-key-height: 118px;
+
+  position: relative;
+  display: flex;
+  width: calc(21 * var(--white-key-width));
+  height: var(--white-key-height);
+  margin: 0 auto;
+  user-select: none;
+  touch-action: none;
+}
+
+/* General keys */
 
 .piano-key {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 8px;
+  box-sizing: border-box;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
 }
 
+/* White keys */
+
+.white-key {
+  position: relative;
+  flex: 0 0 var(--white-key-width);
+  height: var(--white-key-height);
+  padding: 0;
+  border: 1px solid #b8c7d9;
+  border-right: 1px solid #9db0c7;
+  border-radius: 0 0 6px 6px;
+
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #f0f6fc 78%,
+    #dbe7f3 100%
+  );
+
+  box-shadow: 0 3px 0 #9db0c7;
+  cursor: pointer;
+
+  transition:
+    background 0.12s ease,
+    box-shadow 0.12s ease,
+    border-color 0.12s ease,
+    transform 0.12s ease;
+}
+
+.white-key:hover {
+  background: linear-gradient(
+    to bottom,
+    #e6f6ff 0%,
+    #bae6fd 80%,
+    #7dd3fc 100%
+  );
+
+  border-color: #00aaff;
+}
+
+.white-key.is-active,
+.white-key.active {
+  background: linear-gradient(
+    to bottom,
+    #bae6fd 0%,
+    #67c1f9 75%,
+    #00aaff 100%
+  );
+
+  border-color: #00aaff;
+  box-shadow: 0 1px 0 #0284c7, 0 0 12px rgba(0, 170, 255, 0.35);
+  transform: translateY(2px);
+}
+
+/* Black keys */
+
+.black-key {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  width: var(--black-key-width);
+  height: var(--black-key-height);
+  padding: 0;
+  border: 1px solid #05070c;
+  border-radius: 0 0 5px 5px;
+
+  background: linear-gradient(
+    to bottom,
+    #1b2438 0%,
+    #0b0f19 72%,
+    #05070c 100%
+  );
+
+  box-shadow:
+    0 4px 0 #05070c,
+    0 5px 5px rgba(0, 0, 0, 0.45);
+
+  cursor: pointer;
+
+  transition:
+    background 0.12s ease,
+    box-shadow 0.12s ease,
+    border-color 0.12s ease,
+    transform 0.12s ease;
+}
+
+.black-key:hover {
+  background: linear-gradient(
+    to bottom,
+    #1e4b75 0%,
+    #132a44 75%,
+    #0b1829 100%
+  );
+
+  border-color: #00aaff;
+}
+
+.black-key.is-active,
+.black-key.active {
+  background: linear-gradient(
+    to bottom,
+    #67c1f9 0%,
+    #00aaff 72%,
+    #0284c7 100%
+  );
+
+  border-color: #67c1f9;
+  box-shadow: 0 1px 0 #0369a1, 0 0 14px rgba(0, 170, 255, 0.5);
+  transform: translateY(2px);
+}
+
+/* Key labels */
+
 .key-label {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  border-radius: 4px;
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
   font-size: 10px;
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  pointer-events: none;
-  transition: all 0.15s ease;
 }
 
 .white-key .key-label {
-  background: rgba(11, 15, 25, 0.08);
-  border: 1px solid rgba(11, 15, 25, 0.14);
-  color: #131a2a;
+  color: #475569;
 }
 
 .white-key.is-active .key-label,
-.white-key.active .key-label,
-.white-key:active .key-label {
-  background: rgba(2, 132, 199, 0.18);
-  border-color: rgba(2, 132, 199, 0.35);
+.white-key.active .key-label {
   color: #0b0f19;
 }
 
 .black-key .key-label {
-  background: rgba(11, 15, 25, 0.72);
-  border: 1px solid rgba(103, 232, 249, 0.25);
-  color: #67e8f9;
+  bottom: 8px;
+  color: #67c1f9;
   font-size: 9px;
 }
 
 .black-key.is-active .key-label,
-.black-key.active .key-label,
-.black-key:active .key-label {
-  background: #0b0f19;
-  border-color: #ffffff;
+.black-key.active .key-label {
   color: #ffffff;
 }
 
+/* Keyboard focus */
+
+.piano-key:focus-visible,
+.piano-toggle-keys:focus-visible,
+.piano-octave-controls button:focus-visible,
+.midi-connect-button:focus-visible {
+  outline: 2px solid #67c1f9;
+  outline-offset: 3px;
+}
+
+/* Disabled */
+
+.piano-key:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .piano-container {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .piano-header {
+    align-items: flex-start;
+  }
+
+  .piano-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .piano-input-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .piano-midi-info {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .midi-connect-button {
+    margin-left: auto;
+  }
+
+  .piano-keyboard {
+    --white-key-width: 39px;
+    --black-key-width: 25px;
+    --white-key-height: 160px;
+    --black-key-height: 100px;
+  }
+}

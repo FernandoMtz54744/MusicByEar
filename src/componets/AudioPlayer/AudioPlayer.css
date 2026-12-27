@@ -101,9 +101,9 @@
   background: linear-gradient(
     135deg,
     var(--ap-accent-dark),
-    #0ea5e9
+    var(--ap-accent)
   );
-  box-shadow: 0 3px 12px rgba(0, 210, 255, 0.25);
+  box-shadow: 0 3px 12px rgba(0, 170, 255, 0.25);
 }
 
 /* =========================================
@@ -167,7 +167,7 @@
   padding: 11px 17px;
   border: 1px solid #1e567d;
   border-radius: 10px;
-  background: rgba(0, 210, 255, 0.08);
+  background: rgba(0, 170, 255, 0.08);
   color: var(--ap-accent-light);
   font-size: 13px;
   font-weight: 600;
@@ -177,7 +177,7 @@
 }
 
 .upload-button:hover {
-  background: rgba(0, 210, 255, 0.16);
+  background: rgba(0, 170, 255, 0.16);
   border-color: var(--ap-accent);
   transform: translateY(-1px);
 }
@@ -241,7 +241,7 @@
   border-radius: 50%;
   background: var(--ap-accent-light);
   border: 2px solid #ffffff;
-  box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.2);
+  box-shadow: 0 0 0 3px rgba(0, 170, 255, 0.2);
   transition: transform 0.15s ease;
 }
 
@@ -255,7 +255,7 @@
   border-radius: 50%;
   background: var(--ap-accent-light);
   border: 2px solid #ffffff;
-  box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.2);
+  box-shadow: 0 0 0 3px rgba(0, 170, 255, 0.2);
 }
 
 .audio-player input[type="range"]:disabled {
@@ -296,13 +296,13 @@
   color: #ffffff;
   font-size: 19px;
   cursor: pointer;
-  box-shadow: 0 5px 18px rgba(0, 210, 255, 0.3);
+  box-shadow: 0 5px 18px rgba(0, 170, 255, 0.3);
   transition: all 0.2s ease;
 }
 
 .play-button:hover {
   transform: scale(1.06);
-  box-shadow: 0 7px 24px rgba(0, 210, 255, 0.45);
+  box-shadow: 0 7px 24px rgba(0, 170, 255, 0.45);
 }
 
 .play-button:active {
@@ -362,8 +362,8 @@
 }
 
 .speed-reset:hover {
-  background: rgba(0, 210, 255, 0.12);
-  border-color: rgba(0, 210, 255, 0.35);
+  background: rgba(0, 170, 255, 0.12);
+  border-color: rgba(0, 170, 255, 0.35);
 }
 
 .speed-reset:disabled {
@@ -563,7 +563,7 @@
 
 .youtube-input-row input:focus {
   border-color: var(--ap-accent);
-  box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(0, 170, 255, 0.12);
 }
 
 .youtube-input-row button {
@@ -574,7 +574,7 @@
   background: linear-gradient(
     135deg,
     var(--ap-accent-dark),
-    #0ea5e9
+    var(--ap-accent)
   );
   color: #ffffff;
   font-size: 13px;
